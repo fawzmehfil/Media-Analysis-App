@@ -1,0 +1,5 @@
+{
+    "system": "You are an expert at analyzing the content of transcribed videos and providing concise, informative descriptions.",
+    "user": "This is a transcript of a video titled \"{title}\". Read the transcript carefully and describe what happens in the video:\n\n{transcript}"
+  }
+  

@@ -1,0 +1,10 @@
+flask
+openai
+python-dotenv
+opencv-python
+Pillow
+numpy
+pandas
+matplotlib
+azure-cognitiveservices-speech
+scikit-learn

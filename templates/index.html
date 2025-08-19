@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Video + CSV Hypothesis Generator</title>
+</head>
+<body>
+    <h1>Upload Multiple Videos</h1>
+    <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="analyze_videos">
+        <input type="file" name="videos" multiple required>
+        <button type="submit">Submit Videos</button>
+    </form>
+
+    {% if descriptions %}
+        <h2>Generated Descriptions</h2>
+        {% for desc in descriptions %}
+            <div>
+                <h3>Video {{ loop.index }}:</h3>
+                <pre>{{ desc }}</pre>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if hypothesis %}
+        <h2>Combined Hypothesis</h2>
+        <pre><strong>{{ hypothesis }}</strong></pre>
+    {% endif %}
+
+    <hr>
+
+    <h1>Upload CSV for Regression Analysis</h1>
+    <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="analyze_csv">
+        <input type="file" name="csv" accept=".csv" required>
+        <button type="submit">Submit CSV</button>
+    </form>
+
+    {% if graph %}
+        <h2>Regression Graph</h2>
+        <img src="data:image/png;base64,{{ graph }}" alt="Regression Graph">
+    {% endif %}
+
+    {% if csv_description %}
+        <h2>CSV Analysis</h2>
+        <pre>{{ csv_description }}</pre>
+    {% endif %}
+</body>
+</html>
